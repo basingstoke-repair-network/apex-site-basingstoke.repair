@@ -10,11 +10,20 @@ export interface RepairCafeSchedule {
   endTime: string;
 }
 
+export interface ClosureDate {
+  /** YYYY-MM-DD */
+  date: string;
+  /** Shown alongside the next calculated date when this is the most recently skipped closure. */
+  message?: string;
+}
+
 export interface NextOccurrence {
   /** True when the computed occurrence falls on today's date. */
   isToday: boolean;
   date: Date;
   endTime: Date;
+  /** Set when a would-be occurrence between `now` and `date` was skipped (e.g. a cancelled session). */
+  skippedMessage?: string;
 }
 
 const DAY_NAMES = [
@@ -64,12 +73,21 @@ function withTime(date: Date, time: string): Date {
   return result;
 }
 
+function toDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const day = date.getDate().toString().padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 /**
  * Walks forward month by month from `now` until it finds the next occurrence
- * of the recurring schedule (e.g. "3rd Saturday") that hasn't finished yet.
+ * of the recurring schedule (e.g. "3rd Saturday") that hasn't finished yet,
+ * skipping any date listed in `closures`.
  */
 export function getNextOccurrence(
   schedule: RepairCafeSchedule,
+  closures: ClosureDate[] = [],
   now: Date = new Date(),
 ): NextOccurrence {
   const weekday = DAY_NAMES.indexOf(schedule.dayOfWeek.toLowerCase());
@@ -79,13 +97,25 @@ export function getNextOccurrence(
 
   let year = now.getFullYear();
   let month = now.getMonth();
+  let skippedMessage: string | undefined;
 
   for (let i = 0; i < 12; i++) {
     const date = nthWeekdayOfMonth(year, month, weekday, schedule.weekOfMonth);
-    const endTime = withTime(date, schedule.endTime);
+    const closure = closures.find((c) => c.date === toDateKey(date));
 
-    if (endTime >= now) {
-      return { isToday: date.toDateString() === now.toDateString(), date, endTime };
+    if (closure) {
+      skippedMessage = closure.message;
+    } else {
+      const endTime = withTime(date, schedule.endTime);
+
+      if (endTime >= now) {
+        return {
+          isToday: date.toDateString() === now.toDateString(),
+          date,
+          endTime,
+          skippedMessage,
+        };
+      }
     }
 
     month += 1;
@@ -124,7 +154,11 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
  * Locations.astro).
  */
 export function formatNextDateLabel(occurrence: NextOccurrence): string {
-  return occurrence.isToday
+  const dateLabel = occurrence.isToday
     ? `Today, until ${formatEventTime(occurrence.endTime)}`
     : DATE_FORMATTER.format(occurrence.date);
+
+  return occurrence.skippedMessage
+    ? `${occurrence.skippedMessage} — ${dateLabel}`
+    : dateLabel;
 }
