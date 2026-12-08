@@ -73,7 +73,6 @@ jobs:
           - { profile: mobile-pixel, os: ubuntu-latest }
           - { profile: mobile-iphone, os: ubuntu-latest }
           - { profile: desktop, os: ubuntu-latest }
-          - { profile: desktop, os: windows-latest }
           - { profile: desktop, os: macos-latest }
     steps:
       - uses: actions/checkout@v7
@@ -93,6 +92,43 @@ jobs:
       # Long-term copy: LHCI's temporary-public-storage reports expire after
       # a few weeks, so also keep the full HTML/JSON reports as a GitHub
       # Actions artifact for 90 days (the max retention on the free plan).
+      - name: Upload Lighthouse report as a build artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-results-${{ matrix.profile }}-${{ matrix.os }}
+          path: .lighthouseci
+          # upload-artifact skips dot-directories by default.
+          include-hidden-files: true
+          retention-days: 90
+
+  # treosh/lighthouse-ci-action can't be unpacked on Windows runners: its
+  # bundled node_modules has a path collision there, and the runner fails
+  # while downloading the action in "Set up job", before any step-level
+  # `if:` is checked. So Windows gets its own job that runs the LHCI CLI
+  # directly with the same profile config.
+  lighthouse-audit-windows:
+    runs-on: ${{ matrix.os }}
+    name: Lighthouse accessibility & QA audit (${{ matrix.profile }}, ${{ matrix.os }})
+    needs: build-deploy
+    if: needs.build-deploy.outputs.deploy-url != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { profile: desktop, os: windows-latest }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run Lighthouse CI
+        shell: bash
+        env:
+          DEPLOY_URL: ${{ needs.build-deploy.outputs.deploy-url }}
+        run: >-
+          npx --yes @lhci/cli@0.16.1 autorun
+          --config="./lighthouse/${{ matrix.profile }}.json"
+          --collect.url="$DEPLOY_URL"
+          --upload.target=temporary-public-storage
+
       - name: Upload Lighthouse report as a build artifact
         if: always()
         uses: actions/upload-artifact@v7
