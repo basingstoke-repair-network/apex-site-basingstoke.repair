@@ -62,16 +62,25 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
 
   lighthouse-audit:
-    runs-on: ubuntu-latest
-    name: Lighthouse accessibility & QA audit
+    runs-on: ${{ matrix.os }}
+    name: Lighthouse accessibility & QA audit (${{ matrix.profile }}, ${{ matrix.os }})
     needs: build-deploy
     if: needs.build-deploy.outputs.deploy-url != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { profile: mobile-pixel, os: ubuntu-latest }
+          - { profile: mobile-iphone, os: ubuntu-latest }
+          - { profile: desktop, os: ubuntu-latest }
+          - { profile: desktop, os: windows-latest }
+          - { profile: desktop, os: macos-latest }
     steps:
       - uses: actions/checkout@v7
       - uses: treosh/lighthouse-ci-action@v12
         with:
           urls: ${{ needs.build-deploy.outputs.deploy-url }}
-          configPath: './lighthouserc.json'
+          configPath: './lighthouse/${{ matrix.profile }}.json'
           # GitHub artifact upload is handled by the dedicated step below
           # (so we can set a long retention period); this action's own
           # uploadArtifacts only supports the default org/repo setting.
@@ -88,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-results
+          name: lighthouse-results-${{ matrix.profile }}-${{ matrix.os }}
           path: .lighthouseci
           # upload-artifact skips dot-directories by default.
           include-hidden-files: true
