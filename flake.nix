@@ -29,7 +29,7 @@
 
           # Hash of the npm dependencies. Refresh after `package-lock.json`
           # changes by running `nix-update --flake --version=skip site`.
-          npmDepsHash = "sha256-pavUgJ96pvZeZBzwI9N8p4pbIuRtHEghebqWz4rMAsk=";
+          npmDepsHash = "sha256-6XFpXeH/UlP+uEloPubJCkb7NJIROy4WmtnCD063nAw=";
 
           npmFlags = ["--legacy-peer-deps"];
 
