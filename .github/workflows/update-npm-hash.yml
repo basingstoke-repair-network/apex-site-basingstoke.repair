@@ -28,9 +28,20 @@ jobs:
     runs-on: ubuntu-latest
     name: Update npmDepsHash in flake.nix
     steps:
+      # A PR opened with GITHUB_TOKEN has its workflow runs held until a
+      # maintainer approves them. Push and open the PR as the BRN bot
+      # GitHub App instead, so the PR's checks start straight away.
+      - name: Generate app installation token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.BRN_BOT_APP_ID }}
+          private-key: ${{ secrets.BRN_BOT_APP_PRIVATE_KEY }}
+
       - uses: actions/checkout@v7
         with:
           ref: live
+          token: ${{ steps.app-token.outputs.token }}
 
       - uses: DeterminateSystems/nix-installer-action@main
 
@@ -39,7 +50,7 @@ jobs:
 
       - name: Open PR and auto-merge if the hash changed
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           if git diff --quiet -- flake.nix; then
             echo "npmDepsHash is already up to date"
