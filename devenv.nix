@@ -9,7 +9,12 @@
   ...
 }: {
   # https://devenv.sh/packages/
-  packages = [pkgs.git];
+  packages = [pkgs.git pkgs.prek];
+
+  # Install the git hooks from .pre-commit-config.yaml (safe to re-run).
+  enterShell = ''
+    prek install
+  '';
 
   languages = {
     javascript = {
