@@ -11,7 +11,7 @@ Thanks for considering a contribution to the Basingstoke Repair Network website.
 
 Ideally, use the provided [dev container](../.devcontainer.json) (VS Code: "Dev Containers: Reopen in Container") — it provisions the pinned Node.js version and tooling for you via `devenv`, so you can skip straight to `npm run dev`.
 
-If you're not using the dev container or Nix/`devenv`, match the pinned Node.js version from [`.nvmrc`](../.nvmrc) before installing:
+If you're not using the dev container or Nix/`devenv`, use Node.js 22, pinned in [`.nvmrc`](../.nvmrc), before installing:
 
 ```bash
 git clone <repository-url>

@@ -30,7 +30,7 @@ Some information (e.g. why repair matters) spans more than one audience.
 ### Core Technologies
 - **Astro.js v7**: Static site generator — component-based, outputs minimal HTML/CSS/JS. Content is managed via Astro's content layer (`src/content.config.ts`) with `glob()` loaders over per-item JSON files — there is no CMS wired up yet (Decap CMS + DecapBridge integration has only been proposed, not implemented; see git history for `docs: propose Decap CMS...`).
 - **Plain CSS**: No CSS framework — brand colors, spacing, and typography are hand-authored as CSS custom properties in `src/styles/global.css` (TailwindCSS was used in the V1 static prototype only and has since been dropped).
-- **Node.js**: Build tooling and dev server
+- **Node.js 22**: Build tooling and dev server
 
 ### Performance Philosophy
 - **Lightweight by default**: Prefer zero-JS pages; only ship JavaScript where genuinely required
