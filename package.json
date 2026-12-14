@@ -21,11 +21,11 @@
   "author": "Basingstoke Repair Network",
   "license": "MIT",
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.5.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
