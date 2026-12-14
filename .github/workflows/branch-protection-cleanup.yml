@@ -11,16 +11,26 @@ on:
 
 permissions:
   contents: read
-  administration: write
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     name: Remove rules for branches that no longer exist
     steps:
+      # Deleting branch protection needs admin rights on the repo, which
+      # GITHUB_TOKEN can't be granted via `permissions:` (there's no
+      # `administration` scope). Mint a short-lived token from the BRN
+      # bot GitHub App instead, as branch-protection.yml does.
+      - name: Generate app installation token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.BRN_BOT_APP_ID }}
+          private-key: ${{ secrets.BRN_BOT_APP_PRIVATE_KEY }}
+
       - name: Remove stale branch protection rules
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
 
@@ -47,6 +57,11 @@ jobs:
             -f owner="$owner" -f name="$name" \
             --jq '.data.repository.branchProtectionRules.nodes[] | [.id, .pattern] | @tsv' \
           | while IFS=$'\t' read -r id pattern; do
+              # Wildcard rules (e.g. release/*) never match a branch name
+              # literally, so leave them alone.
+              if [[ "$pattern" == *[\*\?\[]* ]]; then
+                continue
+              fi
               if ! grep -qxF "$pattern" <<< "$branches"; then
                 echo "Deleting stale branch protection rule for '$pattern' ($id)"
                 gh api graphql -f query='
