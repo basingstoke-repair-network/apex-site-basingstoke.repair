@@ -892,10 +892,14 @@ button:focus-visible {
 }
 
 /* =========================================================
-   Responsive — Mobile burger (max 639px)
+   Responsive — Burger menu (max 1439px)
+   The six nav links only fit on one line beside the logo once
+   .brn-container widens to 1400px (min 1440px), so below that the
+   nav collapses into the burger drawer rather than wrapping onto
+   two lines (#182).
    ========================================================= */
 
-@media (max-width: 639px) {
+@media (max-width: 1439px) {
   .header-inner {
     flex-direction: row;
     justify-content: space-between;
@@ -949,7 +953,9 @@ button:focus-visible {
     padding: var(--space-md);
     text-align: center;
   }
+}
 
+@media (max-width: 639px) {
   .map-container {
     height: 250px;
   }
@@ -1020,19 +1026,6 @@ button:focus-visible {
     max-width: 560px;
   }
 
-  .burger-btn {
-    display: none;
-  }
-
-  .nav-drawer {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    background: transparent;
-  }
-
   .brn-container {
     padding: 0 var(--space-xl);
   }
@@ -1078,6 +1071,19 @@ button:focus-visible {
 
   .section-intro {
     max-width: 1100px;
+  }
+
+  .burger-btn {
+    display: none;
+  }
+
+  .nav-drawer {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background: transparent;
   }
 }
 
