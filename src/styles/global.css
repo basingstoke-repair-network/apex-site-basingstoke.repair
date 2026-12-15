@@ -294,7 +294,18 @@ img {
 .hero-slide {
   width: 100%;
   height: clamp(420px, 60vh, 700px);
-  background-image: var(--hero-bg-mobile);
+  /* Plain-url fallback first for browsers that don't understand
+     image-set(), then the avif/webp/jpg image-set — browsers that
+     parse the second declaration use it, others keep the fallback
+     (an invalid value here can't be expressed via a custom property,
+     since var() substitution happens after the cascade has already
+     picked the winning declaration). */
+  background-image: url('/assets/images/hero/textile-repairs-mobile.jpg');
+  background-image: image-set(
+    url('/assets/images/hero/textile-repairs-mobile.avif') type('image/avif'),
+    url('/assets/images/hero/textile-repairs-mobile.webp') type('image/webp'),
+    url('/assets/images/hero/textile-repairs-mobile.jpg') type('image/jpeg')
+  );
   background-size: cover;
   background-position: center;
   background-color: var(--color-primary-dark);
@@ -306,7 +317,12 @@ img {
 
 @media (min-width: 640px) {
   .hero-slide {
-    background-image: var(--hero-bg-desktop);
+    background-image: url('/assets/images/hero/textile-repairs.jpg');
+    background-image: image-set(
+      url('/assets/images/hero/textile-repairs.avif') type('image/avif'),
+      url('/assets/images/hero/textile-repairs.webp') type('image/webp'),
+      url('/assets/images/hero/textile-repairs.jpg') type('image/jpeg')
+    );
   }
 }
 
@@ -655,12 +671,34 @@ img {
   color: var(--color-primary);
 }
 
+/* Swiper's own stylesheet loads non-render-blocking (see BaseLayout),
+   so these layout-critical rules — copied from swiper-bundle.min.css —
+   are inlined here to avoid a layout shift when it arrives late and
+   the wrapper/slides jump from static block flow into their flex/
+   absolute positions. */
+.gallery-swiper .swiper-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  box-sizing: content-box;
+}
+
+.gallery-swiper .swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
 .gallery-swiper {
   width: 100%;
   height: 330px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--color-gray);
+  position: relative;
 }
 
 @media (min-width: 1024px) {
@@ -837,6 +875,111 @@ img {
   border-top: 1px solid var(--color-primary-dark);
   font-size: 0.9rem;
   opacity: 0.9;
+}
+
+/* =========================================================
+   Contact form
+   ========================================================= */
+
+.contact-form-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+  text-align: left;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contact-form label.required::after {
+  content: ' *';
+  color: var(--color-bg);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 3px solid var(--color-bg);
+  border-color: transparent;
+}
+
+.btn-submit {
+  background: var(--color-white);
+  color: var(--color-primary);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+  margin-top: var(--space-sm);
+}
+
+.btn-submit:hover {
+  background: var(--color-bg);
+  transform: translateY(-2px);
+}
+
+.conditional-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-left: 3px solid var(--color-bg);
+  margin-bottom: var(--space-md);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--color-bg);
+}
+
+.checkbox-item input {
+  width: auto;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .contact-form-container {
+    max-width: 800px;
+  }
 }
 
 /* =========================================================

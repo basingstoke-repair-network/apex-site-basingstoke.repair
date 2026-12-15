@@ -7,14 +7,14 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "09:00"
+      interval: "daily"
+      time: "07:00"
       timezone: "Europe/London"
     commit-message:
       prefix: "chore(ci-deps)"
     reviewers:
       - "shymega"
+      - "rdownes"
     groups:
       gh-actions-deps:
         patterns:
@@ -22,14 +22,14 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "09:00"
+      interval: "daily"
+      time: "07:00"
       timezone: "Europe/London"
     commit-message:
       prefix: "chore(deps)"
     reviewers:
       - "shymega"
+      - "rdownes"
     groups:
       npm-deps:
         patterns:

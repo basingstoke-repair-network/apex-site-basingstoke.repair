@@ -29,7 +29,7 @@
 
           # Hash of the npm dependencies. Refresh after `package-lock.json`
           # changes by running `nix-update --flake --version=skip site`.
-          npmDepsHash = "sha256-YOTIafgwZSr6r+24DZBMoL4Pe/LBwCZHFgcDCKJbkV0=";
+          npmDepsHash = "sha256-Uu69O0O6Wdk4DKvpwYUQm5QtjcS3HdEs1aJU48/6+mg=";
 
           npmFlags = ["--legacy-peer-deps"];
 
@@ -67,7 +67,7 @@
         program = let
           inherit (pkgs.lib) getExe;
           server = pkgs.writeShellScriptBin "server" ''
-            ${getExe pkgs.python3} -m http.server 8080 --directory ${site}""
+            ${getExe pkgs.python3} -m http.server 8080 --directory ${site}
           '';
         in
           getExe server;
