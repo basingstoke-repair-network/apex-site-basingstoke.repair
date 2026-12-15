@@ -51,11 +51,10 @@ VS Code users can instead reopen the repo in the provided dev container (`.devco
 
 `flake.nix` also exposes a plain Nix package build of the site (`nix build`) and a `nix run` target that serves the built output locally — mainly useful for CI/deployment parity checks, not day-to-day development.
 
-If `nix build` fails after a `package-lock.json` change, the pinned `npmDepsHash` in `flake.nix` is stale. Refresh it with:
+If `nix build` fails after a `package-lock.json` change, the pinned `npmDepsHash` in `flake.nix` is stale. The daily **Update npm deps hash** workflow (`.github/workflows/update-npm-hash.yml`) normally refreshes it for you by opening a PR. To refresh it by hand, run the same command it does:
 
 ```bash
-nix run .#update-deps-hash
-# or: nix-update --flake --use-update-script site
+nix run nixpkgs#nix-update -- --flake --version=skip site
 ```
 
 ## Branch Naming
