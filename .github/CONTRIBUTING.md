@@ -37,7 +37,7 @@ prek run --all-files
 
 ### Using Nix, devenv, or a Dev Container
 
-The repo ships a [Nix flake](../flake.nix) that packages the built site, and a [devenv](https://devenv.sh) environment (`devenv.nix`) that provisions Node.js and npm for you — no manual `npm install` needed. You'll still need to run `prek install` yourself once inside the shell (see [#208](https://github.com/basingstoke-repair-network/apex-site-basingstoke.repair/issues/208) for automating that too).
+The repo ships a [Nix flake](../flake.nix) that packages the built site, and a [devenv](https://devenv.sh) environment (`devenv.nix`) that provisions Node.js, npm and `prek` for you, and installs the git hooks when you enter the shell — no manual `npm install` or `prek install` needed.
 
 If you have [Nix](https://nixos.org) and [direnv](https://direnv.net) installed, `cd` into the repo and run `direnv allow` once; `.envrc` loads the devenv shell automatically from then on.
 
