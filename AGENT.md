@@ -48,18 +48,19 @@ Some information (e.g. why repair matters) spans more than one audience.
 - npm scripts: `dev`, `build`, `preview`, `lint` (ESLint via `eslint-plugin-astro`), `format:check` (Prettier, HTML)
 - **Playwright**: golden-master visual regression testing against a design reference (`tests/visual-baseline.spec.js`, `tests/visual-comparison.spec.js`) — see `VISUAL_TESTING.md` for setup and usage
 - **[prek](https://github.com/j178/prek) hooks** (`.pre-commit-config.yaml`): a Rust reimplementation of `pre-commit`, run locally via `prek run --all-files` (or plain `pre-commit`, which the config stays compatible with) and enforced in CI by `.github/workflows/pre-commit.yml`. Runs on every commit — trailing-whitespace/EOF/line-ending fixers, YAML/JSON/TOML validation, merge-conflict and large-file checks, Conventional Commits message linting (`commit-msg` stage), REUSE/SPDX header compliance, and ESLint + Prettier (HTML) against this repo's own `node_modules`. Install once with `prek install` so hooks run automatically before you hand off a commit.
-- GitHub Actions workflows (`.github/workflows/`): `build.yml`, `pre-commit.yml`, `pull-requests-depends.yml`
+- GitHub Actions workflows (`.github/workflows/`): `build.yml` (build, Netlify deploy, Lighthouse audit), `pre-commit.yml`, `pull-requests-depends.yml`, `dependabot-auto-approve-merge.yml`, `update-npm-hash.yml`, `branch-protection.yml`
 
 ## File Structure
 
 ```
 apex-site-basingstoke.repair/
 ├── src/
-│   ├── components/         # Reusable Astro components (Header, Hero, HowItWorks,
-│   │                       # WhyRepair, Locations, NextDate, Volunteer, Supporters,
-│   │                       # Footer, GalleryCarousel)
+│   ├── components/         # Reusable Astro components (AnnouncementPanel, Header, Hero,
+│   │                       # HowItWorks, WhyRepair, Locations, NextDate, Volunteer,
+│   │                       # Supporters, Footer, GalleryCarousel)
 │   ├── layouts/            # Page layout templates (BaseLayout.astro)
 │   ├── pages/              # File-based routing — currently a single page (index.astro)
+│   ├── utils/              # Helpers (nextOccurrence.ts — next café date)
 │   ├── content.config.ts   # Astro content layer collection definitions
 │   ├── content/
 │   │   ├── locations/      # One JSON file per repair café location
@@ -69,18 +70,25 @@ apex-site-basingstoke.repair/
 ├── public/                 # Static assets served as-is
 │   ├── assets/
 │   │   └── images/
+│   │       ├── gallery/    # How It Works carousel photos (JPG + AVIF/WebP)
+│   │       ├── hero/       # Hero background images (JPG + AVIF/WebP)
 │   │       ├── logos/      # BRN logo
 │   │       ├── locations/  # Team photos
-│   │       ├── supporters/ # Supporter logos
-│   │       └── hero-*.jpg  # Hero images
+│   │       └── supporters/ # Supporter logos
 │   └── robots.txt
+├── design/                 # Design reference (index.html)
 ├── tests/                  # Playwright visual regression tests
+├── .github/                # CONTRIBUTING.md, CODE_OF_CONDUCT.md, Dependabot/Mergify config, workflows/
 ├── astro.config.mjs        # Astro configuration
-├── eslint.config.*         # ESLint (eslint-plugin-astro)
+├── eslint.config.js        # ESLint (eslint-plugin-astro)
 ├── playwright.config.js    # Playwright configuration
+├── lighthouserc.json       # Lighthouse CI configuration
 ├── package.json            # Node.js dependencies
 ├── netlify.toml            # Netlify deployment config
+├── flake.nix               # Nix package build of the site
+├── devenv.nix              # devenv development shell (also used by the dev container)
 ├── .gitignore
+├── AGENT.md                # This file
 ├── VISUAL_TESTING.md       # Visual regression testing guide
 └── README.md
 ```
@@ -279,7 +287,7 @@ images are licensed under **CC0-1.0**. See LICENSE file for details.
 Images live in `public/assets/images/`:
 
 1. **Logo**: `logos/brn-logo.png` (200×200px+, transparent PNG)
-2. **Hero Images**: `hero-1.jpg`, `hero-2.jpg`, `hero-3.jpg` (1920×1080px)
+2. **Hero Images**: `hero/textile-repairs.jpg` (1920×1080px) and `hero/textile-repairs-mobile.jpg` (900×506px), each with `.avif` and `.webp` versions
 3. **Team Photos**:
    - `locations/chineham-team.jpg` (800×600px)
    - `locations/hatch-warren-team.jpg` (800×600px)
@@ -460,6 +468,6 @@ Before committing changes:
 
 ---
 
-**Last Updated**: 2026-09-11
+**Last Updated**: 2026-12-14
 **Claude Version**: Claude Sonnet 5
 **Project Status**: V2 in active development

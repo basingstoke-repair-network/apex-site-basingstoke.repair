@@ -26,18 +26,19 @@ A lightweight [Astro.js](https://astro.build) static site showcasing community r
 - **[Playwright](https://playwright.dev)**: Visual regression testing
 - **[prek](https://github.com/j178/prek)**: Pre-commit hook runner (linting, formatting, SPDX/REUSE checks, Conventional Commits linting)
 
-Third-party runtime libraries are preferred from a CDN over npm dependencies — see [CLAUDE.md](CLAUDE.md) for the full rationale.
+Third-party runtime libraries are preferred from a CDN over npm dependencies — see [AGENT.md](AGENT.md) for the full rationale.
 
 ## Project Structure
 
 ```
 apex-site-basingstoke.repair/
 ├── src/
-│   ├── components/         # Reusable Astro components (Header, Hero, HowItWorks,
-│   │                       # WhyRepair, Locations, NextDate, Volunteer, Supporters,
-│   │                       # Footer, GalleryCarousel)
+│   ├── components/         # Reusable Astro components (AnnouncementPanel, Header, Hero,
+│   │                       # HowItWorks, WhyRepair, Locations, NextDate, Volunteer,
+│   │                       # Supporters, Footer, GalleryCarousel)
 │   ├── layouts/            # Page layout templates (BaseLayout.astro)
 │   ├── pages/              # File-based routing — currently a single page (index.astro)
+│   ├── utils/              # Helpers (nextOccurrence.ts — next café date)
 │   ├── content.config.ts   # Astro content layer collection definitions
 │   ├── content/
 │   │   ├── locations/      # One JSON file per repair café location
@@ -45,14 +46,20 @@ apex-site-basingstoke.repair/
 │   └── styles/
 │       └── global.css      # Brand colors, spacing, typography as CSS custom properties
 ├── public/                 # Static assets served as-is
-│   └── assets/images/      # Logos, location team photos, supporter logos, hero images
+│   └── assets/images/      # gallery/, hero/, locations/, logos/, supporters/
+├── design/                 # Design reference (index.html)
 ├── tests/                  # Playwright visual regression tests
+├── .github/
+│   ├── CONTRIBUTING.md     # Contribution guidelines
+│   └── workflows/          # CI: build, pre-commit, Lighthouse, Dependabot, npm hash, branch protection
 ├── astro.config.mjs        # Astro configuration
-├── eslint.config.*         # ESLint (eslint-plugin-astro)
+├── eslint.config.js        # ESLint (eslint-plugin-astro)
 ├── playwright.config.js    # Playwright configuration
+├── lighthouserc.json       # Lighthouse CI configuration
 ├── netlify.toml            # Netlify deployment config
-├── CLAUDE.md               # AI assistant context and project directives
-├── CONTRIBUTING.md         # Contribution guidelines
+├── flake.nix               # Nix package build of the site
+├── devenv.nix              # devenv development shell (also used by the dev container)
+├── AGENT.md                # AI assistant context and project directives
 └── VISUAL_TESTING.md       # Visual regression testing guide
 ```
 
@@ -134,13 +141,13 @@ The static output is also compatible with Vercel, Cloudflare Pages, GitHub Pages
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, commit message conventions, and licensing requirements.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for branch naming, commit message conventions, and licensing requirements.
 
 ## Support
 
 For questions or issues:
 
-- Email: info@chinehamrepair.org.uk
+- Email: info@basingstoke.repair
 
 ## License
 
