@@ -22,7 +22,7 @@ A lightweight [Astro.js](https://astro.build) static site showcasing community r
 - **[Astro.js v7](https://astro.build)**: Static site generator, `output: 'static'`
 - **Plain CSS**: Hand-authored CSS custom properties (`src/styles/global.css`) — no CSS framework
 - **Font Awesome**: Icons, loaded via CDN
-- **Node.js**: Build tooling and dev server
+- **Node.js 22**: Build tooling and dev server
 - **[Playwright](https://playwright.dev)**: Visual regression testing
 - **[prek](https://github.com/j178/prek)**: Pre-commit hook runner (linting, formatting, SPDX/REUSE checks, Conventional Commits linting)
 
@@ -70,17 +70,17 @@ The website uses the official BRN color scheme, defined as CSS custom properties
 
 ### Prerequisites
 
-- Node.js (LTS recommended)
+- Node.js 22 (the version CI and the Netlify build use; pinned in [`.nvmrc`](.nvmrc))
 - npm
 
 ### Installation
 
-CI runs on Node 22 — use the same version locally to avoid dependency mismatches:
+Use Node.js 22 locally to avoid dependency mismatches. With nvm, `nvm use` picks it up from `.nvmrc`:
 
 ```bash
 git clone <repository-url>
 cd apex-site-basingstoke.repair
-nvm use 22
+nvm use
 npm install
 ```
 
