@@ -1,0 +1,10 @@
+{
+  "ci": {
+    "extends": "../lighthouserc.json",
+    "collect": {
+      "settings": {
+        "preset": "desktop"
+      }
+    }
+  }
+}
