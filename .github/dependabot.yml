@@ -15,6 +15,9 @@ updates:
     reviewers:
       - "shymega"
       - "rdownes"
+    assignees:
+      - "shymega"
+      - "rdownes"
     groups:
       gh-actions-deps:
         patterns:
@@ -28,6 +31,9 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     reviewers:
+      - "shymega"
+      - "rdownes"
+    assignees:
       - "shymega"
       - "rdownes"
     groups:
