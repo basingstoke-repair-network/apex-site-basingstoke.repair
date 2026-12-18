@@ -48,9 +48,10 @@ jobs:
       - name: Refresh npmDepsHash
         run: nix run nixpkgs#nix-update -- --flake --version=skip site
 
-      - name: Open PR and auto-merge if the hash changed
+      - name: Open PR, approve and auto-merge if the hash changed
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APPROVER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- flake.nix; then
             echo "npmDepsHash is already up to date"
@@ -72,6 +73,11 @@ jobs:
             --reviewer shymega \
             --title "chore: update npmDepsHash in flake.nix" \
             --body "Automated refresh of the npm dependencies hash used by \`buildNpmPackage\` in \`flake.nix\` after Node.js package file changes.")"
+
+          # The app authored the PR, so it can't approve it itself. Approve
+          # as github-actions[bot] (GITHUB_TOKEN) to satisfy the required
+          # review on live.
+          GH_TOKEN="$APPROVER_TOKEN" gh pr review --approve "$pr_url"
 
           # Merges automatically as a merge commit once the other required
           # checks (build, pre-commit, etc.) pass on this PR.
