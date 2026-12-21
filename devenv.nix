@@ -14,7 +14,7 @@
   languages = {
     javascript = {
       enable = true;
-      package = pkgs.nodejs_20;
+      package = pkgs.nodejs_22;
       npm = {
         enable = true;
         install.enable = true;
