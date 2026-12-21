@@ -7,7 +7,14 @@
   config,
   inputs,
   ...
-}: {
+}: let
+  # Use the Node.js from the nixpkgs revision pinned in flake.lock, so the
+  # dev shell runs exactly the Node.js version the flake's `site` package
+  # is built with.
+  flakeNixpkgs = import (builtins.fetchTree (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked) {
+    inherit (pkgs.stdenv.hostPlatform) system;
+  };
+in {
   # https://devenv.sh/packages/
   packages = [pkgs.git pkgs.prek];
 
@@ -19,7 +26,7 @@
   languages = {
     javascript = {
       enable = true;
-      package = pkgs.nodejs_22;
+      package = flakeNixpkgs.nodejs_22;
       npm = {
         enable = true;
         install.enable = true;
