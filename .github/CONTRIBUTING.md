@@ -9,7 +9,7 @@ Thanks for considering a contribution to the Basingstoke Repair Network website.
 
 ## Getting Set Up
 
-Ideally, use the provided [dev container](../.devcontainer.json) (VS Code: "Dev Containers: Reopen in Container") — it provisions the pinned Node.js version and tooling for you via `devenv`, so you can skip straight to `npm run dev`.
+Ideally, use the provided [dev container](../.devcontainer/devcontainer.json) (VS Code: "Dev Containers: Reopen in Container") — it provisions the pinned Node.js version and tooling for you via `devenv`, so you can skip straight to `npm run dev`.
 
 If you're not using the dev container or Nix/`devenv`, use Node.js 22, pinned in [`.nvmrc`](../.nvmrc), before installing:
 
@@ -37,7 +37,7 @@ prek run --all-files
 
 ### Using Nix, devenv, or a Dev Container
 
-The repo ships a [Nix flake](../flake.nix) that packages the built site, and a [devenv](https://devenv.sh) environment (`devenv.nix`) that provisions Node.js and npm for you — no manual `npm install` needed. You'll still need to run `prek install` yourself once inside the shell (see [#208](https://github.com/basingstoke-repair-network/apex-site-basingstoke.repair/issues/208) for automating that too).
+The repo ships a [Nix flake](../flake.nix) that packages the built site, and a [devenv](https://devenv.sh) environment (`devenv.nix`) that provisions Node.js, npm and `prek` for you, and installs the git hooks when you enter the shell — no manual `npm install` or `prek install` needed.
 
 If you have [Nix](https://nixos.org) and [direnv](https://direnv.net) installed, `cd` into the repo and run `direnv allow` once; `.envrc` loads the devenv shell automatically from then on.
 
@@ -47,7 +47,7 @@ Without direnv, enter the shell manually:
 devenv shell
 ```
 
-VS Code users can instead reopen the repo in the provided dev container (`.devcontainer.json`, based on `ghcr.io/cachix/devenv/devcontainer`) via the "Dev Containers: Reopen in Container" command — it provisions the same devenv environment on first build.
+VS Code users can instead reopen the repo in the provided dev container (`.devcontainer/devcontainer.json`, based on `ghcr.io/cachix/devenv/devcontainer`) via the "Dev Containers: Reopen in Container" command — it provisions the same devenv environment on first build.
 
 `flake.nix` also exposes a plain Nix package build of the site (`nix build`) and a `nix run` target that serves the built output locally — mainly useful for CI/deployment parity checks, not day-to-day development.
 
